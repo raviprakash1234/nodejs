@@ -17,7 +17,7 @@ app.use(
   }),
 );
 app.use(morgan("dev"));
-
+app.use(requestLogger);
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -29,7 +29,6 @@ app.use("/api", apiLimiter);
 app.use(express.json());
 app.use("/api/users", usersRouter);
 
-app.use(requestLogger);
 app.use(notFound);
 app.use(errorHandler);
 
