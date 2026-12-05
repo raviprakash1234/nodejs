@@ -13,7 +13,7 @@ router.delete("/:id", controller.remove);
 
 router.get("/async-error", async (req, res, next) => {
   try {
-    throw new Error("Async test error");
+    await Promise.reject(new Error("Async test error"));
   } catch (err) {
     next(err);
   }
