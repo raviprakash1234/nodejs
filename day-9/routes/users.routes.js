@@ -11,4 +11,15 @@ router.put("/:id", controller.replace);
 router.patch("/:id", controller.update);
 router.delete("/:id", controller.remove);
 
+router.get("/async-error", async (req, res, next) => {
+  try {
+    throw new Error("Async test error");
+  } catch (err) {
+    next(err);
+  }
+});
+router.get("/manual-error", (req, res, next) => {
+  next(new Error("Manual test error"));
+});
+
 module.exports = router;

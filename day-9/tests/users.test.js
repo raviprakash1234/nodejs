@@ -98,3 +98,17 @@ test("Rate limit headers are present", async () => {
   expect(response.headers["ratelimit"]).toBeDefined();
   expect(response.headers["ratelimit-policy"]).toBeDefined();
 });
+
+test("async route error should be handled", async () => {
+  const response = await request(app).get("/api/users/async-error");
+
+  expect(response.status).toBe(500);
+  expect(response.body.error).toBeDefined();
+});
+
+test("manual route error should be handled", async () => {
+  const response = await request(app).get("/api/users/manual-error");
+
+  expect(response.status).toBe(500);
+  expect(response.body.error).toBeDefined();
+});
